@@ -7,7 +7,10 @@ import io
 import faiss
 from sentence_transformers import SentenceTransformer
 
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+import shutil
+
+tesseract_path = shutil.which("tesseract") or r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+pytesseract.pytesseract.tesseract_cmd = tesseract_path
 
 import os
 from dotenv import load_dotenv
